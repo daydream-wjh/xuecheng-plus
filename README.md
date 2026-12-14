@@ -1,5 +1,7 @@
 # 学成在线 xuecheng-plus
 
+[![访客统计](https://visitor-badge.laobi.icu/badge?page_id=daydream-wjh.xuecheng-plus&left_text=Visitors&logo=github)](#访客统计)
+
 ## 项目简介
 
 黑马程序员「学成在线」微服务实战项目的后端实现，一个在线教育平台的分布式系统：课程内容管理、课程审核与发布（FreeMarker 静态化）、媒资（视频/图片）上传与管理（MinIO + 分块上传）、课程搜索（Elasticsearch）、系统管理（数据字典）、统一认证（Spring Security OAuth2 + JWT）、图形验证码、学习中心（选课），并通过 Spring Cloud Gateway 统一入口。
@@ -281,3 +283,14 @@ mvn -pl xuecheng-plus-content/xuecheng-plus-content-api spring-boot:run
 9. **`api-test` 里残留令牌与账号口令**：`http-client.env.json` 的 `access_token` 是空字符串（需手工登录后填入），但 `xc-auth-api.http` / `xc-gateway-api.http` 中直接粘贴了真实签发的 JWT（虽已过期）与测试账号明文口令；`.http` 里还有 `"price": -10` 这类随手测试数据。
 10. **配置分散且重复**：`shared-configs` 中 `feign-${spring.profiles.active}.yaml` 在 `content-api` 里被重复声明了两次；`swagger` 配置在 `bootstrap.yml` 里既被注释掉又出现在 `system-api` 中，风格不统一。
 11. **原 README 仅一行**：原 `README.md` 内容为「学成在线项目实战」，没有任何构建、配置或启动说明。
+
+## 访客统计
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/visitor-stats/visitor-trend-dark.svg">
+  <img alt="访客趋势折线图：GitHub 官方流量统计的每日页面浏览量与独立访客数" src="docs/assets/visitor-stats/visitor-trend-light.svg" width="860">
+</picture>
+
+折线图数据来自 GitHub 官方 Traffic API：蓝线是每日页面浏览量（PV），橙线是每日独立访客数（UV，按日去重）。GitHub 只保留最近 14 天明细，[GitHub Actions 工作流](.github/workflows/visitor-stats.yml)每天把最新数据合并进[仓库内历史记录](docs/assets/visitor-stats/history.json)，再绘制成最近 30 天的趋势图（不足 30 天时展示已有全部天数）。
+
+顶部访客徽章由第三方按图片加载次数计数，与这里的 GitHub 官方流量口径不同，两者数值会有差异；徽章与图表都只与仓库页面有关。
